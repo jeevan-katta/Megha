@@ -1,31 +1,22 @@
-import { serverCatalogue, plainText } from '@/lib/server-api';
-import type { Metadata } from 'next';
-import { CatalogueBoundary } from '@/components/layout/catalogue-boundary';
-import { Services } from '@/features/services/services-page';
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+import { pageMetadata } from '@/lib/seo';
+import { ServicesPage } from '@/features/corporate/detail-pages';
+import { corporateServices } from '@/features/corporate/content';
+import { serverContent, serverCatalogue } from '@/lib/server-api';
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const item = (await serverCatalogue())?.services.find((m) => m.slug === slug);
-  return item
-    ? {
-        title: item.name,
-        description: plainText(item.description) || item.name + ' for industrial laundry machines.',
-      }
-    : { title: 'Laundry Machine Services' };
-}
-// Data for this page loads in the browser, so its server output holds no catalogue or customer
-// data. Rendering each path once on first visit and caching it lets links fully prefetch it.
-export const dynamicParams = true;
-export function generateStaticParams() {
-  return [];
-}
-export default function Page() {
-  return (
-    <CatalogueBoundary>
-      <Services />
-    </CatalogueBoundary>
+  const [cms, catalogue] = await Promise.all([serverContent('service', slug), serverCatalogue()]);
+  const item =
+    corporateServices.find((i) => i.slug === slug) ||
+    catalogue?.services.find((i) => i.slug === slug);
+  if (!item) return { robots: { index: false }, title: 'Service details' };
+  return pageMetadata(
+    '/services/' + slug,
+    cms?.title || item.name,
+    cms?.description || item.description,
+    item.image,
   );
+}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <ServicesPage slug={slug} />;
 }

@@ -15,6 +15,17 @@ import { User } from '../users/user.model';
 import * as repository from './admin.repository';
 import { recordPatch, type AdminModule } from './admin.validation';
 const catalogueModules = ['products', 'categories', 'machines', 'machine-models', 'compatibility'];
+function contentWrite(input: unknown, user: Actor) {
+  const value = contentSchema.parse(input);
+  const { approvedBy: _ignored, ...data } = value.data;
+  return {
+    ...value,
+    data: {
+      ...data,
+      ...(['APPROVED', 'PUBLISHED'].includes(value.status) ? { approvedBy: user._id } : {}),
+    },
+  };
+}
 /** Lists are paged records; the reports module answers with the dashboard instead. */
 export const list = async (module: AdminModule, user: Actor, query: unknown) =>
   module === 'reports'
@@ -26,7 +37,7 @@ export async function create(module: AdminModule, input: unknown, user: Actor) {
   else if (['users', 'customers', 'technicians'].includes(module))
     result = await saveStaff(module, input, user);
   else if (module === 'content' || module === 'settings') {
-    const data = (module === 'content' ? contentSchema : settingSchema).parse(input);
+    const data = module === 'content' ? contentWrite(input, user) : settingSchema.parse(input);
     result = await Entity.create({ ...data, kind: module });
   } else if ((publicRequestKinds as readonly string[]).includes(module)) {
     const data = requestSchema.parse(input);
@@ -52,7 +63,7 @@ export async function update(module: AdminModule, id: string, input: unknown, us
   else if (module === 'content' || module === 'settings')
     result = await Entity.findOneAndUpdate(
       { _id: id, kind: module },
-      { $set: (module === 'content' ? contentSchema : settingSchema).parse(input) },
+      { $set: module === 'content' ? contentWrite(input, user) : settingSchema.parse(input) },
       { new: true, runValidators: true },
     );
   else if (module === 'products')
@@ -128,6 +139,30 @@ export async function update(module: AdminModule, id: string, input: unknown, us
     }
     if (patch.description !== undefined) record.description = patch.description;
     if (patch.status) record.status = patch.status;
+    if (record.data?.isLead && module === 'enquiries' && patch.status) {
+      const mapped: Record<string, string> = {
+        QUOTE_SENT: 'QUOTED',
+        NEGOTIATION: 'FOLLOW_UP',
+        CONVERTED: 'CONVERTED',
+        REJECTED: 'LOST',
+        LOST: 'LOST',
+        CLOSED: 'CLOSED',
+      };
+      if (mapped[patch.status]) record.data = { ...record.data, leadStatus: mapped[patch.status] };
+      record.data = {
+        ...record.data,
+        timeline: [
+          ...(record.data.timeline || []),
+          {
+            action: 'QUOTE_WORKFLOW',
+            at: new Date(),
+            actorId: user._id,
+            note: 'Enquiry status: ' + patch.status,
+          },
+        ],
+      };
+      record.markModified('data');
+    }
     result = await record.save();
   } else throw new DomainError('UNSUPPORTED_ACTION', 'This record is read-only.');
   if (!result)

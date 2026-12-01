@@ -96,6 +96,8 @@ export function list(module: AdminModule, user: Actor, query: AdminQuery) {
         Entity,
         { kind: module, ...(user.role === 'TECHNICIAN' ? { 'data.technicianId': user._id } : {}) },
         query,
+        defaultSearch,
+        { leadKey: 0, leadHash: 0 },
       );
   }
 }

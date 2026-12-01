@@ -45,7 +45,7 @@ export function Header() {
           >
             <Menu />
           </button>
-          <Link className="brand" href="/">
+          <Link className="brand" href="/shop">
             <Img src="/assets/logo-mark.webp" alt="Megha" priority />
             <span>
               <strong>Megha Laundry Equipment</strong>

@@ -5,6 +5,9 @@ export function affectedByMutation(path: string, key: readonly unknown[]) {
   if (path.startsWith('/admin/')) {
     const module = path.split('/')[2];
     const related: Record<string, string[]> = {
+      leads: ['enquiries', 'service-requests', 'reports'],
+      enquiries: ['leads', 'reports'],
+      'service-requests': ['leads', 'reports'],
       products: ['inventory', 'lookups', 'reports'],
       inventory: ['products', 'lookups', 'reports'],
       categories: ['lookups'],

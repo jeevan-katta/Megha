@@ -44,10 +44,13 @@ export function Information() {
           <p style={{ whiteSpace: 'pre-wrap' }}>{published.description}</p>
         ) : policy ? (
           <>
-            <h2>Policy content pending approval</h2>
+            <h2>
+              {path.endsWith('/privacy') ? 'Your enquiry information' : 'Speak with our team'}
+            </h2>
             <p>
-              The approved {path.split('/')[2]} policy has not been supplied. This local application
-              is not accepting live purchases.
+              {path.endsWith('/privacy')
+                ? 'When you submit an enquiry, Megha receives the contact details and requirements you enter. The team uses this information to respond, prepare a quotation or arrange service. Include your enquiry reference when contacting us about your information.'
+                : 'Contact Megha for the terms that apply to your quotation or order. Include the reference number and the team can review your request.'}
             </p>
             <ButtonLink href="/contact">Contact Megha</ButtonLink>
           </>

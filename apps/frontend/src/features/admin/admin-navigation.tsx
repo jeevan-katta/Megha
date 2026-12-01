@@ -36,6 +36,7 @@ import { adminRecordsQuery } from './use-admin-records';
 const warmModules: AdminModule[] = ['reports', 'orders', 'products', 'inventory', 'shipments'];
 
 export const moduleIcons: Record<AdminModule, LucideIcon> = {
+  leads: MessageSquareText,
   reports: LayoutDashboard,
   products: Package,
   categories: FolderTree,

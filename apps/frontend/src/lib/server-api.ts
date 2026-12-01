@@ -27,5 +27,23 @@ export const serverProduct = (slug: string) =>
     result === null ? null : result?.product,
   );
 export const serverCatalogue = () => read<Catalogue>('/catalogue');
+export const serverContent = (section: string, slug: string) =>
+  read<{ title: string; description: string }>(
+    '/content/' + encodeURIComponent(section) + '/' + encodeURIComponent(slug),
+    60,
+  );
+export const serverMachineContext = (slug: string) =>
+  read<{
+    variants: {
+      _id: string;
+      title: string;
+      description: string;
+      data: { modelNumber: string; manufacturer: string };
+    }[];
+    products: { _id: string; name: string; slug: string; image: string; partNumber: string }[];
+  }>('/machines/' + encodeURIComponent(slug) + '/context');
 export const plainText = (text = '', length = 160) =>
   text.replace(/\s+/g, ' ').trim().slice(0, length);
+
+export const serverPublishedPaths = () =>
+  read<{ section: 'policy' | 'resource'; slug: string }[]>('/content/published-paths', 3600);

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import { CatalogueBoundary } from '@/components/layout/catalogue-boundary';
 import { ProductDetail } from '@/features/products/product-detail';
 import { plainText, serverProduct, siteUrl } from '@/lib/server-api';
@@ -17,12 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: 'Spare part' };
   const description =
     plainText(product.description) || `${product.name} (${product.sku}) from Megha Laundry.`;
-  return {
-    title: product.name,
-    description,
-    alternates: { canonical: siteUrl + '/product/' + product.slug },
-    openGraph: { title: product.name, description, images: [product.image], type: 'website' },
-  };
+  return pageMetadata('/product/' + product.slug, product.name, description, product.image);
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;

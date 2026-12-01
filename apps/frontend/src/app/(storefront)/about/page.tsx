@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import { Information } from '@/features/content/information-page';
-export const metadata: Metadata = {
-  title: 'About Us',
-  description:
-    'Megha Laundry Equipment: industrial laundry machines, genuine spare parts, installation and after-sales service across India.',
-};
+import { pageMetadata } from '@/lib/seo';
+import { CompanyPage } from '@/features/corporate/detail-pages';
+export const metadata = pageMetadata(
+  '/about',
+  'About Megha | Industrial Laundry Manufacturing in Hyderabad',
+  'Meet the Hyderabad laundry equipment manufacturer established in 2004. Explore its equipment range, manufacturing background and support for commercial laundries.',
+);
 export default function Page() {
-  return <Information />;
+  return <CompanyPage kind="about" />;
 }

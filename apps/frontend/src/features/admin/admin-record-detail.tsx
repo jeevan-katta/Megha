@@ -8,6 +8,8 @@ import { Badge, displayValue, formatDate, statusLabel } from './admin-table';
 import { WorkflowForm } from './admin-workflow-form';
 
 const hidden = new Set([
+  'leadKey',
+  'leadHash',
   '_id',
   '__v',
   'idempotencyKey',

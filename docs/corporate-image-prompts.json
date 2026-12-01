@@ -1,0 +1,35 @@
+{
+  "tool": "Built-in image_gen",
+  "purpose": "Representative corporate editorial scenes, not photographs of actual Megha facilities, employees or exact equipment models",
+  "destination": "apps/frontend/public/assets",
+  "assets": [
+    {
+      "file": "corporate-hero.webp",
+      "prompt": "Create a premium wide 16:9 editorial photograph-style hero image for an industrial laundry equipment company website. It is a representative conceptual industrial laundry interior, not a real factory. Cinematic photorealism, architectural photography, navy shadows and natural neutral daylight. Right two thirds: two substantial brushed stainless steel front-loading industrial laundry washers, realistic simple circular dark glass doors with cobalt blue rim accents, a stainless laundry trolley with neatly folded white linen at far right. Machines have discreet plain black control areas without text, numbers, model plates, logos or branding, no futuristic controls. Left third is beautifully dark uncluttered navy negative space for white webpage heading overlay. A spacious, plausible concrete-floored commercial laundry interior with soft window light and subtle reflections. Contemporary enterprise visual quality, clean restrained color, no neon, no people, no text, no watermark. Composition full bleed, strong depth and realistic materials, no collage, no borders."
+    },
+    {
+      "file": "corporate-operations.webp",
+      "prompt": "Wide 16:9 premium photorealistic editorial commercial laundry interior, immaculate modern professional laundry with rows of stainless steel industrial front-loading washers, overhead service pipes, folded white hotel linen on wheeled racks, expansive airy windows, warm daylight with cool navy shadows, architecture magazine photography, realistic equipment and quiet sophistication. No people, no text, no logos. Representative conceptual location, not a real company facility."
+    },
+    {
+      "file": "corporate-service.webp",
+      "prompt": "Wide 16:9 premium editorial photograph of an Indian industrial laundry technician in a plain navy work shirt examining the closed control panel on a brushed stainless steel commercial washer, thoughtfully working with a tablet, side profile, realistic hands, equipment switched off for inspection, elegant clean professional industrial setting, shallow depth of field, cool natural daylight, high-end corporate brand photography, no logos, no text, no exposed live wiring."
+    },
+    {
+      "file": "corporate-linen.webp",
+      "prompt": "Wide 16:9 premium editorial photograph of a refined hotel laundry finishing room, crisp stacks of neatly folded white towels and sheets in foreground, commercial stainless flatwork ironer and linen trolley softly visible in background, warm side daylight and subtle cool blue shadows, tactile fabric detail, clean professional atmosphere, architectural magazine quality, no people, no logos, no text."
+    },
+    {
+      "file": "corporate-drying.webp",
+      "prompt": "Premium wide 16:9 photorealistic commercial photography of two stainless steel industrial tumble dryers in a clean spacious professional laundry, large dark circular doors, discreet blue trim, no brands or readable text, natural side light, slate blue walls, crisp realistic materials, no people. Architectural editorial style, representative equipment not exact commercial model."
+    },
+    {
+      "file": "corporate-utilities.webp",
+      "prompt": "Premium wide 16:9 photorealistic architectural photograph of a clean professional laundry utility room, compact stainless cylindrical steam boiler and insulated silver pipes with red and blue valve wheels, neat organized plausible installation, polished steel surfaces, navy and neutral palette, beautiful soft daylight, no people no branding no text, conceptual representative equipment scene."
+    },
+    {
+      "file": "corporate-spares.webp",
+      "prompt": "Premium wide 16:9 photorealistic editorial still life of industrial laundry replacement parts arranged precisely on a dark navy workshop surface: steel bearing, black rubber drive belt, brass solenoid valve, stainless coiled spring, soft dramatic side lighting, realistic mechanical components, sophisticated corporate advertising photography, no logos no text no floating objects, generous negative space."
+    }
+  ]
+}

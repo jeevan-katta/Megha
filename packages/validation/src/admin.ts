@@ -121,15 +121,45 @@ export const contentSchema = z
   .object({
     title: name,
     description: z.string().max(20000).default(''),
-    status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']).default('DRAFT'),
+    status: z.enum(['DRAFT', 'REVIEW', 'APPROVED', 'PUBLISHED', 'ARCHIVED']).default('DRAFT'),
     data: z
       .object({
         slug,
-        section: z.enum(['resource', 'faq', 'policy', 'banner']).default('resource'),
+        section: z
+          .enum([
+            'resource',
+            'faq',
+            'policy',
+            'banner',
+            'corporate',
+            'machine-category',
+            'industry',
+            'service',
+          ])
+          .default('resource'),
+        source: z.string().max(500).default(''),
+        sourcePage: z.string().max(100).default(''),
+        lastVerifiedAt: z.string().max(40).default(''),
+        approvedBy: z.string().max(100).optional(),
       })
       .strict(),
   })
-  .strict();
+  .strict()
+  .superRefine((v, ctx) => {
+    if (
+      ['corporate', 'machine-category', 'industry', 'service'].includes(v.data.section) &&
+      ['APPROVED', 'PUBLISHED'].includes(v.status) &&
+      (!v.data.source.trim() ||
+        !v.data.lastVerifiedAt ||
+        !Number.isFinite(Date.parse(v.data.lastVerifiedAt)))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['data', 'source'],
+        message:
+          'Add the source and a valid verification date before approving or publishing corporate content.',
+      });
+  });
 export const settingSchema = z
   .object({
     title: name,

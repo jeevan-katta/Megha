@@ -9,7 +9,7 @@ export const roles = [
 ] as const;
 export type Role = (typeof roles)[number];
 export const permissions: Record<string, readonly string[]> = {
-  SALES: ['customers', 'enquiries', 'orders', 'find-my-spare'],
+  SALES: ['customers', 'enquiries', 'leads', 'orders', 'find-my-spare'],
   INVENTORY_MANAGER: [
     'products',
     'categories',
@@ -20,7 +20,7 @@ export const permissions: Record<string, readonly string[]> = {
     'orders',
     'shipments',
   ],
-  SERVICE_MANAGER: ['service-requests', 'technicians', 'service-visits', 'find-my-spare'],
+  SERVICE_MANAGER: ['service-requests', 'leads', 'technicians', 'service-visits', 'find-my-spare'],
   TECHNICIAN: ['service-requests', 'service-visits'],
 };
 export function permitted(role: string, module: string): boolean {

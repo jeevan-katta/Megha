@@ -1,4 +1,5 @@
 export const adminModules = [
+  'leads',
   'reports',
   'products',
   'categories',
@@ -23,6 +24,7 @@ export type AdminModule = (typeof adminModules)[number];
 export type AdminRow = Record<string, unknown>;
 
 const labels: Record<AdminModule, string> = {
+  leads: 'Leads',
   reports: 'Dashboard',
   products: 'Products',
   categories: 'Categories',
@@ -47,6 +49,7 @@ export const moduleLabel = (module: AdminModule) => labels[module];
 
 /** One line under each page title saying what the page is for. */
 export const moduleDescription: Record<AdminModule, string> = {
+  leads: 'Corporate enquiries, assignments, follow-ups and quotation handoffs.',
   reports: 'Sales, work queues, stock and customer requests at a glance.',
   products: 'Spare parts listed in the storefront catalogue.',
   categories: 'Groups that organise spare parts in the storefront.',
@@ -110,7 +113,12 @@ export const navGroups: {
   },
   {
     title: 'Sales',
-    items: [{ module: 'customers' }, { module: 'enquiries' }, { module: 'find-my-spare' }],
+    items: [
+      { module: 'leads' },
+      { module: 'customers' },
+      { module: 'enquiries' },
+      { module: 'find-my-spare' },
+    ],
   },
   { title: 'Service', items: [{ module: 'service-requests' }, { module: 'technicians' }] },
   { title: 'Content', items: [{ module: 'content' }] },

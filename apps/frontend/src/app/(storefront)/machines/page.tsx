@@ -1,15 +1,10 @@
-import type { Metadata } from 'next';
-import { CatalogueBoundary } from '@/components/layout/catalogue-boundary';
-import { Machines } from '@/features/machines/machines-page';
-export const metadata: Metadata = {
-  title: 'Industrial Laundry Machines',
-  description:
-    'Washer extractors, hydro extractors, tumble dryers and more, supplied by quotation.',
-};
+import { pageMetadata } from '@/lib/seo';
+import { MachinesOverview } from '@/features/corporate/detail-pages';
+export const metadata = pageMetadata(
+  '/machines',
+  'Commercial Washing, Drying and Finishing Machines',
+  'Compare washing, extraction, drying, dry cleaning, ironing, steam and folding equipment. View available machine specifications and request a quotation.',
+);
 export default function Page() {
-  return (
-    <CatalogueBoundary>
-      <Machines />
-    </CatalogueBoundary>
-  );
+  return <MachinesOverview />;
 }

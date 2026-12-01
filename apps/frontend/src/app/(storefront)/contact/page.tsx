@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
-import { RequestPage } from '@/features/enquiries/request-page';
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Contact Megha Laundry Equipment for machines, spare parts and service support.',
-};
+import { pageMetadata } from '@/lib/seo';
+import { CompanyPage } from '@/features/corporate/detail-pages';
+export const metadata = pageMetadata(
+  '/contact',
+  'Contact Sales and Technical Support in Secunderabad',
+  'Reach Megha by phone or email, find the Secunderabad office and discuss machine quotations, spare parts, service or a laundry project.',
+);
 export default function Page() {
-  return <RequestPage />;
+  return <CompanyPage kind="contact" />;
 }

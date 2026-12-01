@@ -41,6 +41,7 @@ import Link from 'next/link';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Badge } from './admin-table';
 import { adminDashboardQuery, defaultDashboardRange } from './use-admin-dashboard';
+import { LeadSummary } from './lead-summary';
 
 const ranges: { key: DashboardRange; label: string; compare: string }[] = [
   { key: '7d', label: '7 days', compare: 'previous 7 days' },
@@ -174,6 +175,7 @@ export function AdminDashboard() {
   return (
     <div className="adm-dash" aria-busy={isFetching}>
       {toolbar}
+      <LeadSummary />
       {error && (
         <div className="adm-banner warn" role="alert">
           <AlertTriangle size={18} />

@@ -5,6 +5,7 @@ if (process.env.VERCEL && !process.env.SITE_URL)
   throw new Error('Set SITE_URL to the deployed frontend URL.');
 export default {
   poweredByHeader: false,
+  devIndicators: false,
   transpilePackages: ['@megha/types', '@megha/constants', '@megha/validation', '@megha/ui'],
   async rewrites() {
     return [{ source: '/api/:path*', destination: apiOrigin + '/api/:path*' }];

@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Information } from '@/features/content/information-page';
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions',
-  description:
-    'Answers about ordering spare parts, machine quotations, delivery and service from Megha Laundry Equipment.',
-};
+export const metadata = pageMetadata(
+  '/faq',
+  'Laundry Equipment and Spare Parts FAQs',
+  'Find answers about machine selection, compatible spare parts, service requests and ordering from Megha Laundry Equipment.',
+);
 export default function Page() {
   return <Information />;
 }

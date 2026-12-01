@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { leadRoutes, adminLeadRoutes } from './modules/leads/lead.routes';
+import { machineRoutes } from './modules/machines/machine.routes';
 import { config } from './config';
 import { jobRoutes } from './jobs/jobs.routes';
 import { adminRoutes } from './modules/admin/admin.routes';
@@ -33,6 +35,7 @@ routes.get('/config', async (_req, res) => {
 });
 routes.use('/auth', authRoutes);
 routes.use('/catalogue', catalogueRoutes);
+routes.use('/machines', machineRoutes);
 routes.use('/products', productRoutes);
 routes.use('/me', customerRoutes);
 routes.use('/cart', cartRoutes);
@@ -41,6 +44,8 @@ routes.use('/orders', orderRoutes);
 routes.use('/payments', paymentRoutes);
 routes.use('/requests', requestRoutes);
 routes.use('/newsletter', newsletterRoutes);
+routes.use('/leads', leadRoutes);
+routes.use('/admin/leads', adminLeadRoutes);
 routes.use('/admin', adminRoutes);
 routes.use('/content', contentRoutes);
 routes.use('/jobs', jobRoutes);

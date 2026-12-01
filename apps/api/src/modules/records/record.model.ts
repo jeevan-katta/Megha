@@ -6,6 +6,8 @@ const schema = new Schema(
   {
     kind: { type: String, index: true },
     number: String,
+    leadKey: String,
+    leadHash: String,
     ownerId: { ...id, index: true },
     title: String,
     name: String,
@@ -20,6 +22,12 @@ const schema = new Schema(
 );
 
 schema.index({ kind: 1, createdAt: -1, _id: -1 });
+schema.index(
+  { leadKey: 1 },
+  { unique: true, partialFilterExpression: { leadKey: { $type: 'string' } } },
+);
+schema.index({ 'data.isLead': 1, 'data.leadStatus': 1, createdAt: -1 });
+schema.index({ 'data.isLead': 1, 'data.nextFollowUpAt': 1 });
 schema.index({ ownerId: 1, kind: 1, createdAt: -1 });
 // One notification per event key per customer, so retried webhooks never notify twice.
 schema.index(

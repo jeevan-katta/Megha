@@ -1,5 +1,6 @@
 'use client';
 
+import { resourceGuides } from '@/features/content/resource-guides';
 import { CatalogueBoundary } from '@/components/layout/catalogue-boundary';
 import { ButtonLink } from '@/components/ui/button-link';
 import { Img } from '@/components/ui/image';
@@ -200,13 +201,9 @@ export function Home() {
             href="/faq"
           />
           <div className="resource-grid">
-            {[
-              'Maintaining Your Industrial Washing Machine',
-              'Identifying the Right Spare Part',
-              'Planning Your Laundry Equipment',
-            ].map((title, i) => (
-              <Link href={'/resources/' + i} className="resource-card" key={title}>
-                <Img src={'/assets/article-' + i + '.webp'} alt={title} />
+            {resourceGuides.map(({ title, slug }) => (
+              <Link href={'/resources/' + slug} className="resource-card" key={slug}>
+                <Img src={'/assets/article-' + slug + '.webp'} alt="" />
                 <div>
                   <h3>{title}</h3>
                   <span>
