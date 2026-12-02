@@ -66,8 +66,7 @@
   min-width: 0;
   display: grid;
   scroll-snap-align: center;
-  view-timeline-name: --range-card;
-  view-timeline-axis: inline;
+  scroll-snap-stop: always;
 }
 .scene {
   position: relative;
@@ -266,77 +265,13 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .track,
-  .index {
-    scroll-behavior: smooth;
-  }
-  .photo img,
-  .copy h3,
-  .copy p,
-  .copy a,
   .index button::after {
-    transition:
-      transform 0.85s cubic-bezier(0.18, 0.76, 0.24, 1),
-      opacity 0.45s ease;
-  }
-  .scene[data-current='false'] .photo img {
-    transform: scale(1.055);
-  }
-  .scene[data-current='false'] .copy :is(h3, p) {
-    transform: translateY(12px);
-    opacity: 0.6;
-  }
-  .scene[data-current='true'] .copy p {
-    transition-delay: 60ms;
-  }
-  .index button::after {
-    transition-duration: 0.4s;
+    transition: transform 180ms ease-out;
   }
   .copy a svg {
-    transition: transform 0.25s ease;
+    transition: transform 180ms ease-out;
   }
   .copy a:is(:hover, :focus-visible) svg {
     transform: translateX(3px);
-  }
-}
-
-/* Drive depth and image movement from the card's position during a swipe. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view(inline)) {
-    .slot .scene,
-    .slot .photo img {
-      animation: cardDepth linear both;
-      animation-timeline: --range-card;
-    }
-    .slot .photo img {
-      animation-name: photoDrift;
-      transition: none;
-    }
-  }
-}
-@keyframes cardDepth {
-  0% {
-    transform-origin: left center;
-    transform: perspective(1400px) rotateY(-3deg) scale(0.946);
-  }
-  48%,
-  52% {
-    transform: perspective(1400px) rotateY(0) scale(1);
-  }
-  100% {
-    transform-origin: right center;
-    transform: perspective(1400px) rotateY(3deg) scale(0.946);
-  }
-}
-@keyframes photoDrift {
-  0% {
-    transform: translateX(-2%) scale(1.055);
-  }
-  48%,
-  52% {
-    transform: translateX(0) scale(1);
-  }
-  100% {
-    transform: translateX(2%) scale(1.055);
   }
 }

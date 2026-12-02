@@ -66,15 +66,38 @@ export function LeadProvider({ children }: { children: ReactNode }) {
     }
     welcomePending.current = true;
     let timer: number | undefined;
+    let lastScroll = -Infinity;
+    const activity = new AbortController();
+    document.addEventListener(
+      'scroll',
+      () => {
+        lastScroll = performance.now();
+      },
+      {
+        capture: true,
+        passive: true,
+        signal: activity.signal,
+      },
+    );
+    function showWhenSettled() {
+      if (welcomePending.current) {
+        const remaining = 650 - (performance.now() - lastScroll);
+        if (remaining > 0) {
+          timer = window.setTimeout(showWhenSettled, remaining);
+          return;
+        }
+        open({ sourceCta: 'Corporate welcome form' });
+      }
+      activity.abort();
+    }
     const schedule = () => {
-      timer = window.setTimeout(() => {
-        if (welcomePending.current) open({ sourceCta: 'Corporate welcome form' });
-      }, 1500);
+      timer = window.setTimeout(showWhenSettled, 1500);
     };
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
     return () => {
       welcomePending.current = false;
+      activity.abort();
       window.clearTimeout(timer);
       window.removeEventListener('load', schedule);
     };
@@ -88,7 +111,7 @@ export function LeadProvider({ children }: { children: ReactNode }) {
     return () => {
       d?.close();
       document.body.style.overflow = overflow;
-      trigger.current?.focus();
+      trigger.current?.focus({ preventScroll: true });
     };
   }, [context]);
   function open(value: LeadContext) {

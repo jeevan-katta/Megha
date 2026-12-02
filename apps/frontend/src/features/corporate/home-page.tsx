@@ -1,4 +1,5 @@
 ﻿import { company } from './company';
+import { CompanyCredentials } from './customer-guidance';
 import { CorporateHero } from './corporate-hero';
 import { EquipmentGallery } from './family-explorer';
 import e from './editorial.module.css';
@@ -131,7 +132,20 @@ export async function CorporateHome() {
           {industries.slice(0, 3).map((i) => (
             <Link className={s.industryCard} href={'/industries/' + i.slug} key={i.slug}>
               <div className={s.industryImage}>
-                <Image src={i.image} alt="" fill sizes="(max-width: 580px) 90vw, 29vw" />
+                <Image
+                  src={
+                    (
+                      {
+                        'hotels-resorts': '/assets/editorial/guest-room.webp',
+                        'hospitals-healthcare': '/assets/editorial/hospital-entrance.webp',
+                        'commercial-laundries': '/assets/corporate-operations.webp',
+                      } as Record<string, string>
+                    )[i.slug] || i.image
+                  }
+                  alt=""
+                  fill
+                  sizes="(max-width: 580px) 90vw, 29vw"
+                />
               </div>
               <h3>
                 {i.name}
@@ -152,6 +166,42 @@ export async function CorporateHome() {
           </Link>
         </div>
         <MachineCards machines={catalogue?.machines || []} />
+      </section>
+      <section className={e.shiftGuide} aria-labelledby="shift-guide-title">
+        <div>
+          <h2 id="shift-guide-title">How much linen needs to be ready by the next shift?</h2>
+          <p>
+            If a hotel needs 240 kg of dry linen processed in six working hours, the laundry needs
+            to average <strong>40 kg per hour</strong> through washing, drying and finishing.
+            Machine capacity per load is only one part of that calculation.
+          </p>
+          <Link href="/services/consultation-planning" className={s.textLink}>
+            Plan capacity with Megha <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <dl>
+          <div>
+            <dt>Weigh a typical batch</dt>
+            <dd>
+              Record sheets, towels and garments separately. Towels may spend longer in a dryer,
+              while sheets may go on to a flatwork ironer.
+            </dd>
+          </div>
+          <div>
+            <dt>Work back from dispatch</dt>
+            <dd>
+              Note when clean linen must leave and when soiled linen arrives. Allow time to sort,
+              load, unload, fold and pack each batch.
+            </dd>
+          </div>
+          <div>
+            <dt>Find where loads wait</dt>
+            <dd>
+              If wet linen queues beside the dryer, time that stage before adding another washer.
+              Bring your batch weights and timings to the planning discussion.
+            </dd>
+          </div>
+        </dl>
       </section>
       <section className={s.spares}>
         <div>
@@ -198,6 +248,7 @@ export async function CorporateHome() {
           ))}
         </div>
       </section>
+      <CompanyCredentials />
       <section className={`${s.section} ${s.lightSection}`}>
         <div className={s.faq}>
           <div>

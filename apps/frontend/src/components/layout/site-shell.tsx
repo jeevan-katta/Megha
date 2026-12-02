@@ -9,7 +9,6 @@ import { usePathname } from 'next/navigation';
 import { CorporateHeader, CorporateFooter } from '@/features/corporate/corporate-shell';
 import { LeadProvider } from '@/features/corporate/lead-form';
 import { isCorporatePath } from '@/features/corporate/content';
-import { CorporateMotion } from '@/features/corporate/motion';
 export function SiteShell({ children }: { children: ReactNode }) {
   const { toast, dismissNotice, runtime } = useStore();
   const corporate = isCorporatePath(usePathname());
@@ -29,7 +28,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </>
       )}
       <main id="main">{children}</main>
-      <CorporateMotion />
       {corporate ? <CorporateFooter /> : <Footer />}
       {runtime.development && (
         <div className="dev-label">

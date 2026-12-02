@@ -50,3 +50,15 @@ The planning photograph shows commercial laundry staff at work and is by [Tima M
 ## Local verification
 
 Lint, TypeScript and frontend/API production builds passed. All 15 unit tests passed. Isolated API tests cover lead validation, duplicate submissions, privacy/RBAC, follow-ups, quotation handoff, service routing and verified machine-model compatibility. Existing Razorpay payment and Shiprocket fulfilment suites passed with mocked providers. Browser checks opened 31 routes without page errors, exercised shop cart actions and corporate search/menu navigation, and checked 1440px, 820px and 390px layouts with all images loaded and no horizontal overflow. A labelled `DEMO Corporate Walkthrough` enquiry (`MEGHA-LEAD-2026-000001`) was created through the real local UI and verified in Admin Leads. No real payment, courier booking or outbound contact was made for this test.
+
+## Company history and procurement documents
+
+Megha’s [certification gallery](https://meghalaundryequipments.com/certification/) publishes an Udyam record dated 5 May 2021 and an ISO 9001:2015 certificate issued 30 May 2022 with a stated expiry of 29 May 2025. The corporate homepage and About page describe the historical records. A renewed certificate is needed to claim current coverage. The 2004 date is the company history in Megha’s brochure, distinct from the enterprise registration. The 2016 equipment film is linked from About.
+
+Additional editorial photographs are from Pexels. The sector tiles use the [guest room](https://www.pexels.com/photo/271624/) and [hospital entrance](https://www.pexels.com/photo/263402/). Equipment scenes use the [industrial laundry handoff](https://www.pexels.com/photo/8774570/) and [finished hotel linen](https://www.pexels.com/photo/6466228/) to illustrate working environments.
+
+### In-app company documents
+
+The two historical scans are exact copies of the [ISO record](https://meghalaundryequipments.com/wp-content/uploads/2023/11/ISO-22-23g-1-scaled.jpg) and [Udyam record](https://meghalaundryequipments.com/wp-content/uploads/2023/11/MSME-Certificate-22-scaled.jpg) published in the company gallery. The brochure download is the supplied 12-page company catalogue. All three are served from this application. The page reader uses individual WebP facsimiles, so reading one page does not require downloading the entire PDF.
+
+Additional company background was checked against [Megha’s founder profile](https://meghalaundryequipments.com/about-us/) and [historical company brochure, page 8](https://img.tradeindia.com/fm/4601031/7.pdf#page=8). The barrier and finishing range descriptions use Megha’s [MBWE](https://meghalaundryequipments.com/hygienic-barrier-washer-extractor/) and [MSCMA](https://meghalaundryequipments.com/automatic-saree-rolling-machine/) pages. The stain-treatment range is described in the [company product guide](https://meghalaundryequipments.com/laundry-detergents-chemicals/). No independent award or more recent ISO certificate was identified in the records reviewed.

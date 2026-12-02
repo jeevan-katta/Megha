@@ -2,6 +2,7 @@ import { resourceGuides } from '@/features/content/resource-guides';
 import { serverCatalogue, serverPublishedPaths, siteUrl } from '@/lib/server-api';
 import type { MetadataRoute } from 'next';
 import { families, industries, corporateServices } from '@/features/corporate/content';
+import { companyDocuments, libraryPath } from '@/features/corporate/company-documents';
 
 // Rebuilt hourly from the public catalogue so new products appear without a deploy.
 export const revalidate = 3600;
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/bulk-quote',
     '/contact',
     '/about',
+    ...companyDocuments.map((item) => libraryPath + '/' + item.slug),
     '/faq',
     ...resourceGuides.map((g) => '/resources/' + g.slug),
     ...(published || []).map(

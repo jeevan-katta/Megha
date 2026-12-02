@@ -148,7 +148,7 @@ export const corporateServices = [
   {
     slug: 'installation-commissioning',
     name: 'Installation & commissioning',
-    image: '/assets/editorial/workshop.webp',
+    image: '/assets/service-0.webp',
     description:
       'Prepare your site, install the agreed equipment and discuss commissioning and operator handover.',
     steps: [
@@ -160,7 +160,7 @@ export const corporateServices = [
   {
     slug: 'machine-repair-service',
     name: 'Machine repair & service',
-    image: '/assets/editorial/workshop.webp',
+    image: '/assets/service-1.webp',
     description: 'Get support for a machine fault, performance concern or worn component.',
     steps: [
       'Record the model, serial number and symptoms.',
@@ -171,7 +171,7 @@ export const corporateServices = [
   {
     slug: 'annual-maintenance-contract-amc',
     name: 'Annual maintenance contract',
-    image: '/assets/editorial/workshop.webp',
+    image: '/assets/service-2.webp',
     description:
       'Discuss planned maintenance around your equipment, operating hours and service needs.',
     steps: [
@@ -183,7 +183,7 @@ export const corporateServices = [
   {
     slug: 'comprehensive-maintenance-contract-cmc',
     name: 'Comprehensive maintenance contract',
-    image: '/assets/editorial/workshop.webp',
+    image: '/assets/service-3.webp',
     description:
       'Explore a broader care agreement with coverage defined for your equipment and operation.',
     steps: [
@@ -207,7 +207,7 @@ export const corporateServices = [
   {
     slug: 'operator-training',
     name: 'Operator guidance & training',
-    image: '/assets/editorial/workshop.webp',
+    image: '/assets/editorial/laundry-planning.webp',
     description:
       'Discuss machine operation, routine care and safe working practices for your team.',
     steps: [
@@ -257,7 +257,7 @@ export const equipmentUses: Record<string, string> = {
   'Hydro extractors':
     'Remove retained water by centrifugal extraction after a separate wash. Match the usable batch size to the washer and dryer either side.',
   'Barrier washers':
-    'Separate loading and unloading sides for facilities that manage soiled-to-clean linen flow. Coordinate the layout with the facility team.',
+    'Megha’s MBWE barrier washer is designed to sit in a partition, with loading and unloading on opposite sides. Review the opening, trolley access and clean-side unloading position with the facility team.',
   'Tumble dryers':
     'Tumble linen in heated airflow. Terry towels and heavier garments need different drying times from lightweight fabric.',
   'Stack washer-dryers':
@@ -273,7 +273,7 @@ export const equipmentUses: Record<string, string> = {
   'Flat-bed presses':
     'Apply pressure across flat garment sections. Compare bed size, loading position and steam availability with your finishing workload.',
   'Saree rolling machines':
-    'Roll long lengths of finished fabric for presentation and handling. Bring sample dimensions when discussing the working width.',
+    'Megha describes an automatic starch spray on its MSCMA saree rolling machine. Show the team the fabric width and finish you need so it can help you compare automatic and semi-automatic rolling options.',
   'Electric steam boilers':
     'Supply steam to compatible finishing equipment. Base selection on simultaneous demand and the electrical supply available on site.',
   'Oil-fired boilers':

@@ -1,5 +1,13 @@
 ﻿import { ContactLinks } from './contact-links';
 import { StructuredData } from '@/components/structured-data';
+import { CompanyCredentials, CustomerGuide } from './customer-guidance';
+import {
+  companyBriefs,
+  companyQuestions,
+  machineBriefs,
+  sectorBriefs,
+  serviceBriefs,
+} from './buyer-guides';
 import { company } from './company';
 import { MachineContext } from './machine-context';
 import Image from 'next/image';
@@ -11,7 +19,6 @@ import {
   families,
   industries,
   corporateServices,
-  faqs,
   equipmentUses,
   serviceGuides,
   sectorPlanning,
@@ -27,6 +34,14 @@ const selection = [
   'Power, water, drainage, heating and ventilation',
   'Operator requirements, maintenance access and spare parts',
 ];
+const familyBrochurePages: Record<string, number> = {
+  'washing-extraction': 2,
+  drying: 3,
+  'steam-utilities': 4,
+  'dry-cleaning': 5,
+  'ironing-finishing': 6,
+  automation: 7,
+};
 export async function MachinesOverview() {
   const catalogue = await serverCatalogue();
   return (
@@ -37,10 +52,14 @@ export async function MachinesOverview() {
         description="Explore a connected range of laundry solutions. Start with your process, then discuss the equipment and configuration that fit."
         eyebrow="MACHINES & SOLUTIONS"
         context={{ type: 'MACHINE_QUOTE' }}
-      />
+      >
+        <a className={s.secondary} href="#machine-ranges">
+          Browse machine ranges
+        </a>
+      </PageHero>
       <section className={s.section}>
         <div className={s.sectionHead}>
-          <h2>Machine ranges</h2>
+          <h2 id="machine-ranges">Machine ranges</h2>
         </div>
         <div className={s.familyGrid}>
           {families.map((f) => (
@@ -66,6 +85,7 @@ export async function MachinesOverview() {
         </div>
         <MachineCards machines={catalogue?.machines || []} />
       </section>
+      <CustomerGuide guide={machineBriefs.machines} />
       <Selection />
     </div>
   );
@@ -113,7 +133,11 @@ export async function MachineDetail({ slug }: { slug: string }) {
           description={content?.description || family.description}
           eyebrow="MACHINES & SOLUTIONS"
           context={{ type: 'MACHINE_QUOTE', interest: family.name }}
-        />
+        >
+          <a className={s.secondary} href="#buyer-guide">
+            Read the selection guide
+          </a>
+        </PageHero>
         <section className={s.section}>
           <div className={s.twoColumn}>
             <div>
@@ -131,6 +155,14 @@ export async function MachineDetail({ slug }: { slug: string }) {
                   </li>
                 ))}
               </ul>
+              <Link
+                className={s.textLink}
+                href={
+                  '/about/documents/equipment-catalogue#page-' + familyBrochurePages[family.slug]
+                }
+              >
+                See the equipment in our brochure <ArrowUpRight size={16} />
+              </Link>
             </div>
             <div className={`${s.detailImage} ${s.archiveImage}`}>
               <Image
@@ -172,6 +204,7 @@ export async function MachineDetail({ slug }: { slug: string }) {
             </div>
           )}
         </section>
+        <CustomerGuide guide={machineBriefs[family.slug]} />
         <Selection />
         <Related />
       </div>
@@ -222,7 +255,11 @@ export async function MachineDetail({ slug }: { slug: string }) {
         description={machine.description}
         eyebrow="LAUNDRY EQUIPMENT"
         context={{ type: 'MACHINE_QUOTE', machineId: machine._id, interest: machine.name }}
-      />
+      >
+        <a className={s.secondary} href="#machine-specifications">
+          View specifications
+        </a>
+      </PageHero>
       <section className={s.section}>
         <div className={s.twoColumn}>
           <div className={s.detailImage}>
@@ -236,7 +273,7 @@ export async function MachineDetail({ slug }: { slug: string }) {
           </div>
           <div>
             <p className={s.eyebrow}>PLAN YOUR CONFIGURATION</p>
-            <h2>Application &amp; specifications</h2>
+            <h2 id="machine-specifications">Application &amp; specifications</h2>
             <p>{guidance[machine.category] || machineFamily?.description}</p>
             <table className={s.specTable}>
               <tbody>
@@ -276,6 +313,13 @@ export async function MachineDetail({ slug }: { slug: string }) {
         </div>
       </section>
       <MachineContext slug={slug} machineId={machine._id} />
+      <CustomerGuide
+        guide={
+          machineBriefs[slug] ||
+          machineBriefs[machineFamily?.slug || 'machines'] ||
+          machineBriefs.machines
+        }
+      />
       <Selection />
       <Related />
     </div>
@@ -310,6 +354,14 @@ function Related() {
     </section>
   );
 }
+const sectorWorkPhotos: Record<string, string> = {
+  'hotels-resorts': '/assets/corporate-linen.webp',
+  'hospitals-healthcare': '/assets/editorial/laundry-planning.webp',
+  'commercial-laundries': '/assets/corporate-operations.webp',
+  'dry-cleaners': '/assets/editorial/megha-finishing.webp',
+  'institutions-hostels': '/assets/editorial/laundry-editorial.webp',
+  'garments-textiles': '/assets/editorial/garments.webp',
+};
 export async function IndustriesPage({ slug }: { slug?: string }) {
   const item = industries.find((i) => i.slug === slug);
   if (slug && !item) notFound();
@@ -324,10 +376,14 @@ export async function IndustriesPage({ slug }: { slug?: string }) {
           item?.intro ||
           'Every operation handles linen differently. Explore practical considerations for your business and plan equipment around the work it needs to do.'
         }
-        photo={item?.image || '/assets/editorial/hospitality.webp'}
+        photo={item?.image || '/assets/corporate-operations.webp'}
         eyebrow="INDUSTRIES WE SERVE"
         context={{ type: 'CONSULTATION', interest: item?.name || 'Industry solutions' }}
-      />
+      >
+        <a className={s.secondary} href="#buyer-guide">
+          Read the planning guide
+        </a>
+      </PageHero>
       {item ? (
         <>
           <section className={s.section}>
@@ -347,23 +403,37 @@ export async function IndustriesPage({ slug }: { slug?: string }) {
                 </p>
               </div>
               <div className={s.detailImage}>
-                <Image src={item.image} alt="" fill sizes="(max-width:640px) 90vw, 45vw" />
+                <Image
+                  src={sectorWorkPhotos[item.slug]}
+                  alt=""
+                  fill
+                  sizes="(max-width:640px) 90vw, 45vw"
+                />
               </div>
             </div>
           </section>
           <section className={`${s.section} ${s.lightSection}`}>
             <div className={s.infoGrid}>
               {[
-                ['Washing & extraction', 'washing-extraction'],
-                ['Drying', 'drying'],
-                ['Ironing & finishing', 'ironing-finishing'],
-              ].map(([n, p]) => (
+                [
+                  'Washing & extraction',
+                  'washing-extraction',
+                  'Compare washing and extraction arrangements with the batches that need to stay together.',
+                ],
+                [
+                  'Drying',
+                  'drying',
+                  'Match the flow from the washroom to dryer space, heating and available ventilation.',
+                ],
+                [
+                  'Ironing & finishing',
+                  'ironing-finishing',
+                  'Choose a finish for each piece, from wide sheets to garments needing individual pressing.',
+                ],
+              ].map(([n, p, description]) => (
                 <article key={p}>
                   <h3>{n}</h3>
-                  <p>
-                    Discuss this stage in the context of your linen mix, throughput and available
-                    utilities.
-                  </p>
+                  <p>{description}</p>
                   <Link href={'/machines/' + p} className={s.textLink}>
                     Explore equipment <ArrowUpRight size={17} />
                   </Link>
@@ -390,6 +460,7 @@ export async function IndustriesPage({ slug }: { slug?: string }) {
           </div>
         </section>
       )}
+      <CustomerGuide guide={sectorBriefs[item?.slug || 'industries']} />
       <Related />
     </div>
   );
@@ -440,19 +511,32 @@ export async function ServicesPage({ slug }: { slug?: string }) {
           'From installation to everyday care, keep a clear route to technical help. Tell us about your equipment, location and the support you need.'
         }
         eyebrow="SERVICES & SUPPORT"
+        photo={item?.image || '/assets/corporate-service.webp'}
         context={{
           type: slug === 'consultation-planning' ? 'CONSULTATION' : 'SERVICE',
           interest: item?.name || 'Laundry equipment service',
         }}
-      />
+      >
+        <a className={s.secondary} href="#buyer-guide">
+          {item ? 'Prepare for this service' : 'Choose a service'}
+        </a>
+      </PageHero>
       {item ? (
         <>
           <section className={s.section}>
             <div className={s.twoColumn}>
               <div className={s.detailImage}>
                 <Image
-                  src="/assets/editorial/workshop.webp"
-                  alt="Planning equipment work at a technical drawing desk"
+                  src={
+                    item.image === '/assets/editorial/workshop.webp'
+                      ? '/assets/editorial/laundry-planning.webp'
+                      : '/assets/editorial/workshop.webp'
+                  }
+                  alt={
+                    item.image === '/assets/editorial/workshop.webp'
+                      ? 'Operators beside industrial laundry equipment'
+                      : 'Technical drawings laid out for a project review'
+                  }
                   fill
                   sizes="(max-width:640px) 90vw, 45vw"
                 />
@@ -525,6 +609,7 @@ export async function ServicesPage({ slug }: { slug?: string }) {
           </div>
         </section>
       )}
+      <CustomerGuide guide={serviceBriefs[item?.slug || 'services'] || serviceBriefs.services} />
       <Related />
     </div>
   );
@@ -623,16 +708,58 @@ export async function CompanyPage({ kind }: { kind: keyof typeof companyPages })
     content = await serverContent('corporate', kind);
   return (
     <div className={s.page}>
+      {(kind === 'about' || kind === 'contact') && (
+        <StructuredData
+          value={{
+            '@type': kind === 'about' ? 'AboutPage' : 'ContactPage',
+            url: siteUrl + '/' + kind,
+            name: content?.title || p.title,
+            description: content?.description || p.intro,
+            about: {
+              '@type': 'Organization',
+              '@id': siteUrl + '/#organization',
+              name: company.name,
+            },
+          }}
+        />
+      )}
       <PageHero
         path={'/' + kind}
         title={content?.title || p.title}
         description={content?.description || p.intro}
         eyebrow={p.eyebrow}
+        photo={
+          {
+            about: '/assets/corporate-operations.webp',
+            'why-megha': '/assets/hero-machines.webp',
+            support: '/assets/corporate-service.webp',
+            contact: '/assets/editorial/laundry-planning.webp',
+          }[kind]
+        }
         context={{
           type: kind === 'support' ? 'TECHNICAL_SUPPORT' : 'CONSULTATION',
           interest: p.eyebrow,
         }}
-      />
+      >
+        <a
+          className={s.secondary}
+          href={
+            kind === 'about'
+              ? '#credentials'
+              : kind === 'contact'
+                ? '#contact-directory'
+                : '#buyer-guide'
+          }
+        >
+          {kind === 'about'
+            ? 'Milestones & certification'
+            : kind === 'contact'
+              ? 'Contact directory'
+              : kind === 'support'
+                ? 'Prepare a support request'
+                : 'Compare proposals'}
+        </a>
+      </PageHero>
       {kind === 'contact' && <ContactLinks />}
       <section className={s.section}>
         <div className={s.twoColumn}>
@@ -642,9 +769,16 @@ export async function CompanyPage({ kind }: { kind: keyof typeof companyPages })
             {kind === 'about' && (
               <>
                 <p>
-                  A working laundry needs a route from soiled intake to clean dispatch. Our
-                  conversations cover receiving space, how linen moves between machines, the finish
-                  each fabric needs and access for operators and service teams.
+                  In its company history, Megha credits Mr. Shankar with developing its equipment
+                  business. The group’s early work included laundry chemicals and detergents. Its
+                  published range also covers stain treatment for inks, oils and beverage marks.
+                  Today, buyers can discuss machinery, replacement components and after-sales
+                  support with the Secunderabad office.
+                </p>
+                <p>
+                  In 2016, Megha published a film showing its equipment in operation. Watch how a
+                  garment is positioned and pressed at the finishing table, then compare that
+                  handling space with the room available at your own site.
                 </p>
                 <a className={s.textLink} href={company.video} target="_blank" rel="noreferrer">
                   See Megha machines in operation <ArrowUpRight size={17} />
@@ -707,6 +841,8 @@ export async function CompanyPage({ kind }: { kind: keyof typeof companyPages })
           )}
         </div>
       </section>
+      {kind === 'about' && <CompanyCredentials detailed />}
+      <CustomerGuide guide={companyBriefs[kind]} />
       <section className={`${s.section} ${s.lightSection}`}>
         <div className={s.infoGrid}>
           {p.items.map(([n, d], i) => (
@@ -734,9 +870,24 @@ export async function CompanyPage({ kind }: { kind: keyof typeof companyPages })
               ) : (
                 <Link
                   className={s.textLink}
-                  href={i === 0 ? '/machines' : i === 1 ? '/shop' : '/services'}
+                  href={
+                    i === 0
+                      ? '/machines'
+                      : i === 1
+                        ? '/find-my-spare'
+                        : kind === 'why-megha'
+                          ? '/account'
+                          : '/services'
+                  }
                 >
-                  Explore <ArrowUpRight size={17} />
+                  {
+                    [
+                      'Explore machines',
+                      'Identify a spare part',
+                      kind === 'why-megha' ? 'Open my account' : 'Explore services',
+                    ][i]
+                  }{' '}
+                  <ArrowUpRight size={17} />
                 </Link>
               )}
             </article>
@@ -750,7 +901,7 @@ export async function CompanyPage({ kind }: { kind: keyof typeof companyPages })
             <h2>Before we get started.</h2>
           </div>
           <div>
-            {faqs.map(([q, a]) => (
+            {companyQuestions[kind].map(([q, a]) => (
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>

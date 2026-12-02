@@ -1,0 +1,83 @@
+.guide,
+.credentials {
+  padding: clamp(38px, 5vw, 82px) max(5vw, calc((100vw - 1480px) / 2));
+  color: #102e4b;
+  background: #f1f6fa;
+}
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 7vw, 120px);
+}
+.guide h2,
+.credentials h2 {
+  font-size: clamp(30px, 3.3vw, 54px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  scroll-margin-top: 120px;
+}
+.guide h2 {
+  max-width: 23ch;
+}
+.guide dl,
+.credentials dl,
+.guide dd,
+.credentials dd {
+  margin: 0;
+}
+.guide dl > div,
+.credentials dl > div {
+  border-top: 1px solid #bdd2e0;
+  padding: 15px 0;
+}
+.guide dt,
+.evidence h3 {
+  font-size: clamp(18px, 1.45vw, 23px);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.guide p,
+.guide dd,
+.credentials p,
+.credentials dd {
+  font-size: var(--copy-size, 1rem);
+  line-height: 1.65;
+  color: #354f64;
+  max-width: 65ch;
+}
+.guide p,
+.evidence p {
+  margin-top: 14px;
+}
+.guide dd,
+.credentials dd {
+  margin-top: 6px;
+}
+.credentials {
+  background: #e8f3fa;
+}
+.credentials dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3.5vw, 55px);
+  margin: 26px 0 12px;
+}
+.credentials dt {
+  font-weight: 650;
+  color: #095783;
+  font-size: clamp(23px, 2.4vw, 40px);
+  letter-spacing: -0.035em;
+}
+.evidence {
+  border-top: 1px solid #bdd2e0;
+  padding-top: 22px;
+}
+@media (max-width: 720px) {
+  .guide,
+  .credentials dl {
+    grid-template-columns: 1fr;
+  }
+  .credentials dl {
+    gap: 0;
+  }
+}

@@ -17,6 +17,7 @@ export function CorporateHero({ title, description }: { title?: string; descript
   const [current, setCurrent] = useState(0);
   const [wanted, setWanted] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
+  const [firstPhotoReady, setFirstPhotoReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
@@ -75,7 +76,7 @@ export function CorporateHero({ title, description }: { title?: string; descript
   }, [available, playing, current, wanted]);
 
   useEffect(() => {
-    if (current === wanted || !available || holding) return;
+    if (current === wanted || !available || holding || previous !== null) return;
     const photo = photos.current[wanted];
     if (!photo) return;
     let cancelled = false;
@@ -84,7 +85,7 @@ export function CorporateHero({ title, description }: { title?: string; descript
       .then(() => {
         if (cancelled || press.current) return;
         remaining.current = dwellMs;
-        setPrevious(current);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPrevious(current);
         setCurrent(wanted);
       })
       .catch(() => {
@@ -96,7 +97,14 @@ export function CorporateHero({ title, description }: { title?: string; descript
     return () => {
       cancelled = true;
     };
-  }, [available, current, wanted, holding]);
+  }, [available, current, wanted, holding, previous]);
+
+  useEffect(() => {
+    if (previous === null) return;
+    // Also release the outgoing layer if animations are disabled during a fade.
+    const timer = window.setTimeout(() => setPrevious(null), 500);
+    return () => window.clearTimeout(timer);
+  }, [previous]);
 
   function browse(direction: number) {
     setWanted((index) => wrap(index + direction));
@@ -215,7 +223,7 @@ export function CorporateHero({ title, description }: { title?: string; descript
             i !== current &&
             i !== wanted &&
             i !== previous &&
-            !(playing && i === wrap(current + 1))
+            !(visible && firstPhotoReady && (i === wrap(current + 1) || i === wrap(current - 1)))
           )
             return null;
           return (
@@ -229,6 +237,7 @@ export function CorporateHero({ title, description }: { title?: string; descript
               alt={i === current ? item.alt : ''}
               fill
               priority={i === 0 && current === 0}
+              onLoad={i === 0 ? () => setFirstPhotoReady(true) : undefined}
               loading={i === 0 && current === 0 ? undefined : 'eager'}
               sizes="(max-width:600px) 100vw, 50vw"
               data-active={i === current}

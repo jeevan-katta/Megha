@@ -784,6 +784,8 @@
 }
 .specTable th,
 .specTable td {
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 16px;
   text-align: left;
   border-bottom: 1px solid var(--line);
@@ -2162,5 +2164,27 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+.page :is(#machine-ranges, #machine-specifications, #contact-directory) {
+  scroll-margin-top: 120px;
+}
+/* Keep touch scrolling native. On desktop only the section heading fades in. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sectionHead {
+      animation: sectionArrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes sectionArrival {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
   }
 }
